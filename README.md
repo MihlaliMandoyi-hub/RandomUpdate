@@ -37,13 +37,19 @@ Architecture
 The project follows a standard MVVM structure to keep UI, logic, and data access cleanly separated:
 
 RandomUpdate/
+
 ├── Models/          # Plain data classes: Habit, HabitEntry, MoodEntry
+
 ├── Data/            # (Reserved for future data-layer extensions)
+
 ├── Services/        # DatabaseService (SQLite access), ThemeService (theme persistence)
 ├── ViewModels/       # One ViewModel per screen, using ObservableObject + RelayCommand
+
 ├── Views/           # XAML pages: TodayPage, HabitsPage, AddEditHabitPage,
 │                    #   HistoryPage, DayDetailPage, SettingsPage
+
 ├── AppShell.xaml    # Shell navigation: TabBar + registered routes
+
 └── MauiProgram.cs   # DI container setup
 
 Data model:
