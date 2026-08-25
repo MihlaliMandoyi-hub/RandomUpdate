@@ -11,27 +11,43 @@ Random Update is a personal habit and mood tracker designed to be simple, privat
 This project was built as a hands-on exercise in cross-platform mobile development with .NET MAUI, focusing on clean MVVM architecture, dependency injection, and local data persistence.
 
 Features
+
 Daily habit tracking — add, edit, and archive habits; check them off each day
+
 Mood logging — rate your day on a 1–5 scale with an optional note
+
 Streak counts — see your current consecutive-day streak per habit
+
 History calendar — browse past months and tap any day to see what happened
+
 Dark mode — light, dark, or system-default theme, saved between launches
+
 Fully offline — all data stored locally with SQLite; no account or internet required
+
 Empty, loading, and error states throughout, so the app never fails silently
+
 Screenshots
 
-(Add screenshots here once available — e.g. Today screen, Habits list with streaks, History calendar, Settings)
+screenshots here once available
 
-Tech Stack
-Layer	Technology
+Tech Stack----+Layer	Technology
+
 Framework	.NET 8, .NET MAUI
+
 Language	C#
+
 Architecture	MVVM (Model-View-ViewModel)
+
 Local Database	SQLite via sqlite-net-pcl
+
 MVVM Toolkit	CommunityToolkit.Mvvm (source-generated ObservableProperty / RelayCommand)
 Navigation	.NET MAUI Shell (bottom tabs + route-based navigation)
+
 Dependency Injection	Built-in Microsoft.Extensions.DependencyInjection via MauiProgram.cs
+
 Local Settings	Preferences API (theme choice)
+
+
 Architecture
 
 The project follows a standard MVVM structure to keep UI, logic, and data access cleanly separated:
