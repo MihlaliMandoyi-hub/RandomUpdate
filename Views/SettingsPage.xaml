@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             x:Class="RandomUpdate.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Settings"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <VerticalStackLayout Padding="20" Spacing="16">
+
+        <Label Text="Appearance"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+        <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2826}"
+               BorderColor="{AppThemeBinding Light=#D8D5CF, Dark=#3A3836}"
+               CornerRadius="14"
+               Padding="6">
+            <VerticalStackLayout>
+                <Button Text="System Default"
+                        Command="{Binding SetThemeCommand}"
+                        CommandParameter="System"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                        HorizontalOptions="Fill"
+                        Padding="10" />
+                <Button Text="Light"
+                        Command="{Binding SetThemeCommand}"
+                        CommandParameter="Light"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                        HorizontalOptions="Fill"
+                        Padding="10" />
+                <Button Text="Dark"
+                        Command="{Binding SetThemeCommand}"
+                        CommandParameter="Dark"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                        HorizontalOptions="Fill"
+                        Padding="10" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label Text="{Binding SelectedTheme, StringFormat='Current: {0}'}"
+               FontSize="13"
+               TextColor="#8A8782" />
+
+        <Label Text="Random Update v1.0"
+               FontSize="12"
+               Margin="0,30,0,0"
+               HorizontalOptions="Center"
+               TextColor="#8A8782" />
+
+    </VerticalStackLayout>
+</ContentPage>

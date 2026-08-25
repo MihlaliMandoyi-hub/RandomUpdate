@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             xmlns:system="clr-namespace:System;assembly=netstandard"
+             x:Class="RandomUpdate.Views.TodayPage"
+             x:DataType="vm:TodayViewModel"
+             Title="Today"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="⚙" Command="{Binding OpenSettingsCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="24">
+
+                <Label Text="{Binding Source={x:Static system:DateTime.Now}, StringFormat='{0:dddd, MMMM d}'}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                    IsVisible="{Binding IsLoading}"
+                                    Color="#6B8F71"
+                                    HeightRequest="40" />
+
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2826}"
+                       BorderColor="{AppThemeBinding Light=#D8D5CF, Dark=#3A3836}"
+                       CornerRadius="16"
+                       Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="How are you feeling today?"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Button Text="1" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                    BackgroundColor="#D8D5CF" TextColor="#2B2A28"
+                                    Command="{Binding SetMoodCommand}" CommandParameter="1" />
+                            <Button Text="2" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                    BackgroundColor="#D8D5CF" TextColor="#2B2A28"
+                                    Command="{Binding SetMoodCommand}" CommandParameter="2" />
+                            <Button Text="3" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                    BackgroundColor="#D8D5CF" TextColor="#2B2A28"
+                                    Command="{Binding SetMoodCommand}" CommandParameter="3" />
+                            <Button Text="4" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                    BackgroundColor="#D8D5CF" TextColor="#2B2A28"
+                                    Command="{Binding SetMoodCommand}" CommandParameter="4" />
+                            <Button Text="5" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                    BackgroundColor="#D8D5CF" TextColor="#2B2A28"
+                                    Command="{Binding SetMoodCommand}" CommandParameter="5" />
+                        </HorizontalStackLayout>
+
+                        <Label Text="{Binding SelectedMoodScore, StringFormat='Selected: {0}'}"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light=#8A8782, Dark=#8A8782}" />
+
+                        <Entry Placeholder="Add a short note (optional)"
+                               Text="{Binding MoodNote}"
+                               PlaceholderColor="#8A8782"
+                               TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <VerticalStackLayout Spacing="8" IsVisible="{Binding HasHabits}">
+                    <Label Text="Today's Habits"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                    <CollectionView ItemsSource="{Binding TodaysHabits}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HabitToday">
+                                <Grid Padding="0,6" ColumnDefinitions="Auto,*,Auto">
+                                    <Frame Grid.Column="0"
+                                           WidthRequest="24" HeightRequest="24"
+                                           CornerRadius="12" Padding="0"
+                                           BackgroundColor="{Binding Habit.ColorHex}"
+                                           VerticalOptions="Center" />
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Habit.Name}"
+                                           Margin="12,0,0,0"
+                                           VerticalOptions="Center"
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                                    <CheckBox Grid.Column="2"
+                                              IsChecked="{Binding IsCompleted}"
+                                              Color="#6B8F71"
+                                              VerticalOptions="Center"
+                                              CheckedChanged="OnHabitCheckedChanged" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                                      Spacing="8"
+                                      Margin="0,20,0,0"
+                                      HorizontalOptions="Center">
+                    <Label Text="No habits yet"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+                    <Label Text="Add your first habit from the Habits tab."
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           TextColor="#8A8782" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="Save Mood"
+                Command="{Binding SaveMoodCommand}"
+                BackgroundColor="#E8A33D"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                Margin="20,10"
+                HeightRequest="52" />
+
+    </Grid>
+</ContentPage>

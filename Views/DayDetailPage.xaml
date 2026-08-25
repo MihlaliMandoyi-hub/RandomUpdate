@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             x:Class="RandomUpdate.Views.DayDetailPage"
+             x:DataType="vm:DayDetailViewModel"
+             Title="Day Detail"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="{Binding DateLabel}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                IsVisible="{Binding IsLoading}"
+                                Color="#6B8F71"
+                                HeightRequest="30" />
+
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2826}"
+                   BorderColor="{AppThemeBinding Light=#D8D5CF, Dark=#3A3836}"
+                   CornerRadius="16"
+                   Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding MoodDisplay}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+                    <Label Text="{Binding MoodNote}"
+                           FontSize="14"
+                           TextColor="#8A8782" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Habits"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <CollectionView ItemsSource="{Binding HabitEntries}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DayHabitEntry">
+                        <Grid Padding="0,6" ColumnDefinitions="Auto,*,Auto">
+                            <Frame Grid.Column="0"
+                                   WidthRequest="20" HeightRequest="20"
+                                   CornerRadius="10" Padding="0"
+                                   BackgroundColor="{Binding ColorHex}"
+                                   VerticalOptions="Center" />
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   Margin="12,0,0,0"
+                                   VerticalOptions="Center"
+                                   FontSize="16"
+                                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                            <CheckBox Grid.Column="2"
+                                      IsChecked="{Binding IsCompleted}"
+                                      IsEnabled="False"
+                                      Color="#6B8F71"
+                                      VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             x:Class="RandomUpdate.Views.HistoryPage"
+             x:DataType="vm:HistoryViewModel"
+             Title="History"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <VerticalStackLayout Padding="20" Spacing="16">
+
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0"
+                    Text="‹"
+                    FontSize="22"
+                    WidthRequest="44"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                    Command="{Binding PreviousMonthCommand}" />
+
+            <Label Grid.Column="1"
+                   Text="{Binding MonthLabel}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <Button Grid.Column="2"
+                    Text="›"
+                    FontSize="22"
+                    WidthRequest="44"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                    Command="{Binding NextMonthCommand}" />
+        </Grid>
+
+        <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+            <Label Grid.Column="0" Text="Su" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="1" Text="Mo" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="2" Text="Tu" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="3" Text="We" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="4" Text="Th" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="5" Text="Fr" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+            <Label Grid.Column="6" Text="Sa" HorizontalOptions="Center" TextColor="#8A8782" FontSize="12" />
+        </Grid>
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                            IsVisible="{Binding IsLoading}"
+                            Color="#6B8F71"
+                            HeightRequest="30" />
+
+        <CollectionView ItemsSource="{Binding Days}">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="7" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CalendarDay">
+                    <VerticalStackLayout Spacing="2" Padding="4" HorizontalOptions="Center">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HistoryViewModel}}, Path=SelectDayCommand}"
+                                CommandParameter="{Binding .}" />
+                        </VerticalStackLayout.GestureRecognizers>
+
+                        <Label Text="{Binding DayLabel}"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                        <BoxView HeightRequest="6"
+                                 WidthRequest="6"
+                                 CornerRadius="3"
+                                 Color="#6B8F71"
+                                 IsVisible="{Binding HasActivity}"
+                                 HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             x:Class="RandomUpdate.Views.HabitsPage"
+             x:DataType="vm:HabitsViewModel"
+             Title="Habits"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                    IsVisible="{Binding IsLoading}"
+                                    Color="#6B8F71"
+                                    HeightRequest="40" />
+
+                <CollectionView ItemsSource="{Binding Habits}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HabitWithStreak">
+                            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2826}"
+                                   BorderColor="{AppThemeBinding Light=#D8D5CF, Dark=#3A3836}"
+                                   CornerRadius="14"
+                                   Padding="14"
+                                   Margin="0,4">
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      RowDefinitions="Auto,Auto">
+                                    <Frame Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                                           WidthRequest="24" HeightRequest="24"
+                                           CornerRadius="12" Padding="0"
+                                           BackgroundColor="{Binding Habit.ColorHex}"
+                                           VerticalOptions="Center" />
+
+                                    <Label Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding Habit.Name}"
+                                           Margin="12,0,0,0"
+                                           VerticalOptions="Center"
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding StreakLabel}"
+                                           Margin="12,2,0,0"
+                                           FontSize="12"
+                                           TextColor="#6B8F71" />
+
+                                    <Label Grid.Row="0" Grid.Column="2" Grid.RowSpan="2"
+                                           Text="Edit"
+                                           TextColor="#6B8F71"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=EditHabitCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                                      Spacing="8"
+                                      Margin="0,40,0,0"
+                                      HorizontalOptions="Center">
+                    <Label Text="No habits yet"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+                    <Label Text="Tap the button below to add your first one."
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           TextColor="#8A8782" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="+ Add Habit"
+                Command="{Binding AddHabitCommand}"
+                BackgroundColor="#6B8F71"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                Margin="20,10"
+                HeightRequest="52" />
+
+    </Grid>
+</ContentPage>

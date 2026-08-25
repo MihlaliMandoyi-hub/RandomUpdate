@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RandomUpdate.ViewModels"
+             x:Class="RandomUpdate.Views.AddEditHabitPage"
+             x:DataType="vm:AddEditHabitViewModel"
+             Title="Habit"
+             BackgroundColor="{AppThemeBinding Light=#FAF9F6, Dark=#1C1B1A}">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="16">
+
+            <Label Text="Habit name"
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <Entry Text="{Binding Name}"
+                   Placeholder="e.g. Drink water"
+                   PlaceholderColor="#8A8782"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="#C0392B"
+                   FontSize="13" />
+
+            <Label Text="Color"
+                   FontSize="14"
+                   Margin="0,10,0,0"
+                   TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#6B8F71"
+                        Command="{Binding SetColorCommand}" CommandParameter="#6B8F71" />
+                <Button WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#E8A33D"
+                        Command="{Binding SetColorCommand}" CommandParameter="#E8A33D" />
+                <Button WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#4A7C9E"
+                        Command="{Binding SetColorCommand}" CommandParameter="#4A7C9E" />
+                <Button WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="#A45D8F"
+                        Command="{Binding SetColorCommand}" CommandParameter="#A45D8F" />
+            </HorizontalStackLayout>
+
+            <Button Text="Archive this habit"
+                    IsVisible="{Binding IsEditMode}"
+                    Command="{Binding ArchiveCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#C0392B"
+                    Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12" Margin="20,10">
+            <Button Grid.Column="0"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{AppThemeBinding Light=#D8D5CF, Dark=#3A3836}"
+                    TextColor="{AppThemeBinding Light=#2B2A28, Dark=#EDEBE7}"
+                    CornerRadius="12"
+                    HeightRequest="52" />
+
+            <Button Grid.Column="1"
+                    Text="Save"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="#6B8F71"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="52" />
+        </Grid>
+
+    </Grid>
+</ContentPage>
